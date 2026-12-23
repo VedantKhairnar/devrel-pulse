@@ -60,10 +60,22 @@ function responseResult(key: 'issue_first_response' | 'pr_first_response', label
 
 type Overrides = Partial<Record<MetricKey, Threshold>>;
 
-export function evaluate(m: Metrics, overrides?: Overrides): MetricResult[] {
-  const out: MetricResult[] = [];
+export interface EvalContext {
+  /** Days of PR history actually covered (shorter than the window when paging was capped). */
+  prDays?: number;
+  issueDays?: number;
+  issuesDisabled?: boolean;
+}
 
-  out.push(responseResult('issue_first_response', 'Issue first response (median)', m.issueResponse, overrides));
+export function evaluate(m: Metrics, overrides?: Overrides, ctx: EvalContext = {}): MetricResult[] {
+  const out: MetricResult[] = [];
+  const prDays = ctx.prDays ?? 90;
+  const issueDays = ctx.issueDays ?? 90;
+  const noIssues = 'Issues are disabled on this repository.';
+
+  out.push(ctx.issuesDisabled
+    ? unknown('issue_first_response', 'Issue first response (median)', thresholds.issue_first_response.unit, noIssues)
+    : responseResult('issue_first_response', 'Issue first response (median)', m.issueResponse, overrides));
   out.push(responseResult('pr_first_response', 'PR first response (median)', m.prResponse, overrides));
 
   if (!m.prMerge) out.push(unknown('pr_merge_time', 'PR time to merge (median)', thresholds.pr_merge_time.unit, 'Data could not be collected (see warnings).'));
@@ -83,13 +95,15 @@ export function evaluate(m: Metrics, overrides?: Overrides): MetricResult[] {
     });
   }
 
-  if (!m.issueClose) out.push(unknown('issue_close_rate', 'Issues closed (90 days)', thresholds.issue_close_rate.unit, 'Data could not be collected (see warnings).'));
-  else if (m.issueClose.closeRatePct === null) out.push(unknown('issue_close_rate', 'Issues closed (90 days)', thresholds.issue_close_rate.unit, 'No issues opened in the window.'));
+  const closeLabel = `Issues closed (last ${issueDays} days)`;
+  if (ctx.issuesDisabled) out.push(unknown('issue_close_rate', closeLabel, thresholds.issue_close_rate.unit, noIssues));
+  else if (!m.issueClose) out.push(unknown('issue_close_rate', closeLabel, thresholds.issue_close_rate.unit, 'Data could not be collected (see warnings).'));
+  else if (m.issueClose.closeRatePct === null) out.push(unknown('issue_close_rate', closeLabel, thresholds.issue_close_rate.unit, 'No issues opened in the window.'));
   else {
     const i = m.issueClose;
     out.push({
       key: 'issue_close_rate',
-      label: 'Issues closed (90 days)',
+      label: closeLabel,
       value: i.closeRatePct,
       unit: thresholds.issue_close_rate.unit,
       display: `${i.closeRatePct}%`,
@@ -99,17 +113,18 @@ export function evaluate(m: Metrics, overrides?: Overrides): MetricResult[] {
     });
   }
 
-  if (!m.funnel) out.push(unknown('new_contributors', 'New contributors (90 days)', thresholds.new_contributors.unit, 'Data could not be collected (see warnings).'));
+  const newLabel = `New contributors (last ${prDays} days)`;
+  if (!m.funnel) out.push(unknown('new_contributors', newLabel, thresholds.new_contributors.unit, 'Data could not be collected (see warnings).'));
   else {
     const f = m.funnel;
     out.push({
       key: 'new_contributors',
-      label: 'New contributors (90 days)',
+      label: newLabel,
       value: f.firstTime,
       unit: thresholds.new_contributors.unit,
       display: String(f.firstTime),
       status: statusFor('new_contributors', f.firstTime, overrides),
-      detail: `Funnel: ${f.firstTime} first-time, ${f.returning} returning outside contributors, ${f.core} core, ${f.total} people total.`,
+      detail: `Funnel: ${f.firstTime} first-time, ${f.returning} returning outside contributors, ${f.core} labeled core, ${f.total} people total${f.unchecked ? `; ${f.unchecked} not checked` : ''}.`,
       playId: 'new_contributors',
     });
   }

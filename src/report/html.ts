@@ -88,9 +88,9 @@ function funnelSection(r: Report): string {
   const total = Math.max(1, f.total);
   const seg = (n: number, color: string) => `<span style="width:${(n / total) * 100}%;background:${color}"></span>`;
   return `<h2>Contributor funnel (PR authors, last ${r.windowDays} days)</h2><div class="panel">
-<div class="bar">${seg(f.firstTime, '#2457d6')}${seg(f.returning, '#1a7f4b')}${seg(f.core, '#8a94a6')}</div>
-<div class="legend"><span><i class="dot" style="background:#2457d6"></i>${f.firstTime} first-time</span><span><i class="dot" style="background:#1a7f4b"></i>${f.returning} returning outside contributors</span><span><i class="dot" style="background:#8a94a6"></i>${f.core} core (owners, members, collaborators)</span></div>
-<p class="muted" style="margin:8px 0 0;font-size:13px">Based on GitHub's contributor labels on pull requests; bots are excluded. ${f.returningSharePct !== null ? `${f.returningSharePct}% of outside contributors had contributed before.` : ''}</p></div>`;
+<div class="bar">${seg(f.firstTime, '#2457d6')}${seg(f.returning, '#1a7f4b')}${seg(f.core, '#8a94a6')}${seg(f.unchecked, '#d3d8e0')}</div>
+<div class="legend"><span><i class="dot" style="background:#2457d6"></i>${f.firstTime} first-time</span><span><i class="dot" style="background:#1a7f4b"></i>${f.returning} returning outside contributors</span><span><i class="dot" style="background:#8a94a6"></i>${f.core} labeled core (owners, members, collaborators)</span>${f.unchecked ? `<span><i class="dot" style="background:#d3d8e0"></i>${f.unchecked} not checked</span>` : ''}</div>
+<p class="muted" style="margin:8px 0 0;font-size:13px">First-time means no commits before the window (or GitHub's first-time label). Team members with private org membership show as returning, not core. Bots are excluded. ${f.returningSharePct !== null ? `${f.returningSharePct}% of outside contributors had contributed before.` : ''}</p></div>`;
 }
 
 function hnSection(r: Report): string {

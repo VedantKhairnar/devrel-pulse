@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "tool": "devrel-pulse",
+  "generatedAt": "2026-12-23T23:47:25.497Z",
+  "windowDays": 90,
+  "repo": {
+    "owner": "juspay",
+    "repo": "hyperswitch",
+    "fullName": "juspay/hyperswitch",
+    "description": "Open source, composable payments platform | PCI compliant | SaaS and Self-host options | Enables connectivity to multiple payment, payout, fraud, vault and tokenization providers | Uplifts authorization with intelligent routing and revenue recovery | Reduce payment processing costs with cost observability | Reduces payment ops with reconciliation",
+    "url": "https://github.com/juspay/hyperswitch",
+    "stars": 47086,
+    "forks": 7462,
+    "openIssues": 2491,
+    "createdAt": "2022-10-17T11:18:28Z",
+    "pushedAt": "2026-12-23T19:04:10Z",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "archived": false
+  },
+  "metrics": {
+    "issueResponse": {
+      "sampleSize": 0,
+      "responded": 0,
+      "unanswered": 0,
+      "respondedPct": null,
+      "medianHours": null,
+      "within48hPct": null
+    },
+    "prResponse": {
+      "sampleSize": 23,
+      "responded": 7,
+      "unanswered": 16,
+      "respondedPct": 30,
+      "medianHours": 35.6,
+      "within48hPct": 17
+    },
+    "prMerge": {
+      "opened": 292,
+      "merged": 113,
+      "closedUnmerged": 33,
+      "stillOpen": 146,
+      "medianHoursToMerge": 25.8,
+      "mergeRatePct": 77
+    },
+    "issueClose": {
+      "opened": 0,
+      "closed": 0,
+      "stillOpen": 0,
+      "closeRatePct": null,
+      "medianHoursToClose": null
+    },
+    "funnel": {
+      "firstTime": 0,
+      "returning": 57,
+      "core": 2,
+      "total": 59,
+      "returningSharePct": 100
+    },
+    "releases": {
+      "total": 164,
+      "last365d": 13,
+      "daysSinceLast": 1,
+      "medianIntervalDays": 29.9,
+      "lastTag": "v1.132.1",
+      "lastPublishedAt": "2026-12-23T08:42:32Z"
+    },
+    "busFactor": {
+      "busFactor": 20,
+      "contributorsConsidered": 197,
+      "totalCommitsConsidered": 7546,
+      "topContributors": [
+        {
+          "login": "AkshayaFoiger",
+          "contributions": 286,
+          "sharePct": 4
+        },
+        {
+          "login": "pixincreate",
+          "contributions": 271,
+          "sharePct": 4
+        },
+        {
+          "login": "Sakilmostak",
+          "contributions": 252,
+          "sharePct": 3
+        },
+        {
+          "login": "swangi-kumari",
+          "contributions": 252,
+          "sharePct": 3
+        },
+        {
+          "login": "SanchithHegde",
+          "contributions": 244,
+          "sharePct": 3
+        }
+      ]
+    },
+    "stars": null
+  },
+  "results": [
+    {
+      "key": "issue_first_response",
+      "label": "Issue first response (median)",
+      "value": null,
+      "unit": "hours",
+      "display": "n/a",
+      "status": "unknown",
+      "detail": "No items in the sample window to judge.",
+      "playId": "issue_first_response"
+    },
+    {
+      "key": "pr_first_response",
+      "label": "PR first response (median)",
+      "value": 35.6,
+      "unit": "hours",
+      "display": "35.6 h",
+      "status": "problem",
+      "detail": "7 of 23 sampled got a human reply (30%); 17% within 48h.",
+      "playId": "pr_first_response"
+    },
+    {
+      "key": "pr_merge_time",
+      "label": "PR time to merge (median)",
+      "value": 25.8,
+      "unit": "hours",
+      "display": "25.8 h",
+      "status": "good",
+      "detail": "292 PRs opened, 113 merged, 33 closed unmerged, 146 open. Merge rate 77%.",
+      "playId": "pr_merge_time"
+    },
+    {
+      "key": "issue_close_rate",
+      "label": "Issues closed (90 days)",
+      "value": null,
+      "unit": "%",
+      "display": "n/a",
+      "status": "unknown",
+      "detail": "No issues opened in the window.",
+      "playId": "issue_close_rate"
+    },
+    {
+      "key": "new_contributors",
+      "label": "New contributors (90 days)",
+      "value": 0,
+      "unit": "people / 90d",
+      "display": "0",
+      "status": "problem",
+      "detail": "Funnel: 0 first-time, 57 returning outside contributors, 2 core, 59 people total.",
+      "playId": "new_contributors"
+    },
+    {
+      "key": "release_cadence",
+      "label": "Days since last release",
+      "value": 1,
+      "unit": "days since last release",
+      "display": "1 days",
+      "status": "good",
+      "detail": "Last: v1.132.1. 13 releases in 12 months, median gap 29.9 days.",
+      "playId": "release_cadence"
+    },
+    {
+      "key": "bus_factor",
+      "label": "Bus factor",
+      "value": 20,
+      "unit": "people",
+      "display": "20",
+      "status": "good",
+      "detail": "20 contributor(s) account for 50% of commits across 197 listed contributors. Top: AkshayaFoiger 4%, pixincreate 4%, Sakilmostak 3%.",
+      "playId": "bus_factor"
+    },
+    {
+      "key": "star_growth",
+      "label": "Star growth (90 days, estimated)",
+      "value": null,
+      "unit": "% / 90d",
+      "display": "n/a",
+      "status": "unknown",
+      "detail": "Data could not be collected (see warnings).",
+      "playId": "star_growth"
+    }
+  ],
+  "recommendedPlays": [
+    {
+      "id": "pr_first_response",
+      "title": "Make the first PR review fast and kind",
+      "why": "A contributor who waits a week for any reaction rarely sends a second PR.",
+      "steps": [
+        "Auto-assign reviewers with CODEOWNERS or a round-robin so every PR has a named person.",
+        "Reply within the SLA even if it is only \"thanks, we will review on Thursday\".",
+        "Use a PR template with a checklist (tests, docs, linked issue) so reviewers skip the boilerplate.",
+        "Label first-time contributor PRs and review those first; they are your cheapest growth lever.",
+        "Run CI on first PRs automatically (or approve workflow runs the same day)."
+      ],
+      "effort": "days",
+      "caveat": "Counts reviews and comments by anyone other than the author, bots excluded."
+    },
+    {
+      "id": "new_contributors",
+      "title": "Build a first-contribution on-ramp",
+      "why": "Stars are attention; contributors are a community. The on-ramp is where one turns into the other.",
+      "steps": [
+        "Keep 10 well-described \"good first issue\" items open at all times, each with files to touch and how to test.",
+        "Make setup a single command (devcontainer or script) and test it from a clean machine every release.",
+        "Thank first-time contributors by name in release notes and social posts.",
+        "Run a small contribution sprint or \"first PR\" office hour once a month.",
+        "Track how many first-time contributors send a second PR; that is the number to grow."
+      ],
+      "effort": "weeks",
+      "caveat": "Based on GitHub's own first-time labels on PRs opened in the window; contributors who only file issues are not counted."
+    }
+  ],
+  "timeline": {
+    "stars": [],
+    "hn": [
+      {
+        "id": "35714145",
+        "title": "Payments 101 for a Developer",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Payments-101-for-a-Developer",
+        "hnUrl": "https://news.ycombinator.com/item?id=35714145",
+        "points": 284,
+        "comments": 72,
+        "date": "2023-04-26T14:26:08Z"
+      },
+      {
+        "id": "36415124",
+        "title": "I won't pay on your website",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Why-I-won%27t-pay-on-your-website",
+        "hnUrl": "https://news.ycombinator.com/item?id=36415124",
+        "points": 131,
+        "comments": 151,
+        "date": "2023-06-21T06:33:33Z"
+      },
+      {
+        "id": "35830684",
+        "title": "Ask not what the compiler can do for you",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Ask-not-what-the-compiler-can-do-for-you",
+        "hnUrl": "https://news.ycombinator.com/item?id=35830684",
+        "points": 100,
+        "comments": 79,
+        "date": "2023-05-05T15:40:03Z"
+      },
+      {
+        "id": "34385921",
+        "title": "Hyperswitch – Connect to multiple payment processor with a single API",
+        "url": "https://github.com/juspay/hyperswitch",
+        "hnUrl": "https://news.ycombinator.com/item?id=34385921",
+        "points": 36,
+        "comments": 2,
+        "date": "2023-01-15T01:37:41Z"
+      },
+      {
+        "id": "36518639",
+        "title": "Faster Payments with In-Memory Cache",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Faster-Payments-with-In-Memory-Cache",
+        "hnUrl": "https://news.ycombinator.com/item?id=36518639",
+        "points": 25,
+        "comments": 2,
+        "date": "2023-06-29T10:30:49Z"
+      },
+      {
+        "id": "36242401",
+        "title": "The Inverse Conway Maneuver",
+        "url": "https://github.com/juspay/hyperswitch/wiki/The-Inverse-Conway-Maneuver",
+        "hnUrl": "https://news.ycombinator.com/item?id=36242401",
+        "points": 18,
+        "comments": 7,
+        "date": "2023-06-08T14:26:31Z"
+      },
+      {
+        "id": "39383716",
+        "title": "Unnecessary Git Quiz",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Unnecessary-Git-Quiz",
+        "hnUrl": "https://news.ycombinator.com/item?id=39383716",
+        "points": 9,
+        "comments": 2,
+        "date": "2024-02-15T15:20:59Z"
+      },
+      {
+        "id": "37954779",
+        "title": "A better storage format for postman collections",
+        "url": "https://github.com/juspay/hyperswitch/wiki/A-better-storage-format-for-postman-collections",
+        "hnUrl": "https://news.ycombinator.com/item?id=37954779",
+        "points": 6,
+        "comments": 0,
+        "date": "2023-10-20T11:32:00Z"
+      },
+      {
+        "id": "41885443",
+        "title": "Open source payments is the path forward",
+        "url": "https://github.com/juspay/hyperswitch/wiki",
+        "hnUrl": "https://news.ycombinator.com/item?id=41885443",
+        "points": 5,
+        "comments": 1,
+        "date": "2024-10-19T03:30:25Z"
+      },
+      {
+        "id": "36084616",
+        "title": "No-code payments is a lie",
+        "url": "https://github.com/juspay/hyperswitch/wiki/No-code-payments-automation-is-a-lie",
+        "hnUrl": "https://news.ycombinator.com/item?id=36084616",
+        "points": 5,
+        "comments": 0,
+        "date": "2023-05-26T14:27:57Z"
+      }
+    ]
+  },
+  "hn": {
+    "submissions": [
+      {
+        "id": "35714145",
+        "title": "Payments 101 for a Developer",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Payments-101-for-a-Developer",
+        "hnUrl": "https://news.ycombinator.com/item?id=35714145",
+        "points": 284,
+        "comments": 72,
+        "date": "2023-04-26T14:26:08Z"
+      },
+      {
+        "id": "36415124",
+        "title": "I won't pay on your website",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Why-I-won%27t-pay-on-your-website",
+        "hnUrl": "https://news.ycombinator.com/item?id=36415124",
+        "points": 131,
+        "comments": 151,
+        "date": "2023-06-21T06:33:33Z"
+      },
+      {
+        "id": "35830684",
+        "title": "Ask not what the compiler can do for you",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Ask-not-what-the-compiler-can-do-for-you",
+        "hnUrl": "https://news.ycombinator.com/item?id=35830684",
+        "points": 100,
+        "comments": 79,
+        "date": "2023-05-05T15:40:03Z"
+      },
+      {
+        "id": "34385921",
+        "title": "Hyperswitch – Connect to multiple payment processor with a single API",
+        "url": "https://github.com/juspay/hyperswitch",
+        "hnUrl": "https://news.ycombinator.com/item?id=34385921",
+        "points": 36,
+        "comments": 2,
+        "date": "2023-01-15T01:37:41Z"
+      },
+      {
+        "id": "36518639",
+        "title": "Faster Payments with In-Memory Cache",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Faster-Payments-with-In-Memory-Cache",
+        "hnUrl": "https://news.ycombinator.com/item?id=36518639",
+        "points": 25,
+        "comments": 2,
+        "date": "2023-06-29T10:30:49Z"
+      },
+      {
+        "id": "36242401",
+        "title": "The Inverse Conway Maneuver",
+        "url": "https://github.com/juspay/hyperswitch/wiki/The-Inverse-Conway-Maneuver",
+        "hnUrl": "https://news.ycombinator.com/item?id=36242401",
+        "points": 18,
+        "comments": 7,
+        "date": "2023-06-08T14:26:31Z"
+      },
+      {
+        "id": "39383716",
+        "title": "Unnecessary Git Quiz",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Unnecessary-Git-Quiz",
+        "hnUrl": "https://news.ycombinator.com/item?id=39383716",
+        "points": 9,
+        "comments": 2,
+        "date": "2024-02-15T15:20:59Z"
+      },
+      {
+        "id": "37954779",
+        "title": "A better storage format for postman collections",
+        "url": "https://github.com/juspay/hyperswitch/wiki/A-better-storage-format-for-postman-collections",
+        "hnUrl": "https://news.ycombinator.com/item?id=37954779",
+        "points": 6,
+        "comments": 0,
+        "date": "2023-10-20T11:32:00Z"
+      },
+      {
+        "id": "41885443",
+        "title": "Open source payments is the path forward",
+        "url": "https://github.com/juspay/hyperswitch/wiki",
+        "hnUrl": "https://news.ycombinator.com/item?id=41885443",
+        "points": 5,
+        "comments": 1,
+        "date": "2024-10-19T03:30:25Z"
+      },
+      {
+        "id": "36084616",
+        "title": "No-code payments is a lie",
+        "url": "https://github.com/juspay/hyperswitch/wiki/No-code-payments-automation-is-a-lie",
+        "hnUrl": "https://news.ycombinator.com/item?id=36084616",
+        "points": 5,
+        "comments": 0,
+        "date": "2023-05-26T14:27:57Z"
+      },
+      {
+        "id": "35537674",
+        "title": "How to best run an RFC (Request for Comments) process?",
+        "url": "https://github.com/juspay/hyperswitch/issues/809",
+        "hnUrl": "https://news.ycombinator.com/item?id=35537674",
+        "points": 4,
+        "comments": 1,
+        "date": "2023-04-12T10:58:02Z"
+      },
+      {
+        "id": "35336249",
+        "title": "RFC: Improving compile time of Rust project",
+        "url": "https://github.com/juspay/hyperswitch/issues/809",
+        "hnUrl": "https://news.ycombinator.com/item?id=35336249",
+        "points": 3,
+        "comments": 1,
+        "date": "2023-03-28T05:21:24Z"
+      },
+      {
+        "id": "40605659",
+        "title": "Open Source Payment Switch?",
+        "url": "https://github.com/juspay/hyperswitch",
+        "hnUrl": "https://news.ycombinator.com/item?id=40605659",
+        "points": 3,
+        "comments": 0,
+        "date": "2024-06-07T05:44:00Z"
+      },
+      {
+        "id": "35400866",
+        "title": "Merchandising by Exchange as a Payment Method",
+        "url": "https://github.com/juspay/hyperswitch/issues/825",
+        "hnUrl": "https://news.ycombinator.com/item?id=35400866",
+        "points": 2,
+        "comments": 1,
+        "date": "2023-04-01T15:06:46Z"
+      },
+      {
+        "id": "41878963",
+        "title": "Why open source should be the path forward in payments?",
+        "url": "https://github.com/juspay/hyperswitch/wiki",
+        "hnUrl": "https://news.ycombinator.com/item?id=41878963",
+        "points": 2,
+        "comments": 0,
+        "date": "2024-10-18T12:51:42Z"
+      },
+      {
+        "id": "40617503",
+        "title": "Open source, built in Rust – payments repo",
+        "url": "https://github.com/juspay/hyperswitch",
+        "hnUrl": "https://news.ycombinator.com/item?id=40617503",
+        "points": 2,
+        "comments": 0,
+        "date": "2024-06-08T13:43:31Z"
+      },
+      {
+        "id": "40031409",
+        "title": "A better storage format for Postman API collections",
+        "url": "https://github.com/juspay/hyperswitch/wiki/A-better-storage-format-for-postman-collections",
+        "hnUrl": "https://news.ycombinator.com/item?id=40031409",
+        "points": 2,
+        "comments": 0,
+        "date": "2024-04-14T14:40:04Z"
+      },
+      {
+        "id": "38100854",
+        "title": "A developer friendly storage format for Postman collection",
+        "url": "https://github.com/juspay/hyperswitch/wiki/A-better-storage-format-for-postman-collections",
+        "hnUrl": "https://news.ycombinator.com/item?id=38100854",
+        "points": 2,
+        "comments": 0,
+        "date": "2023-11-01T16:38:32Z"
+      },
+      {
+        "id": "38086483",
+        "title": "An open source and community driven payments switch - fast, affordable, reliable",
+        "url": "https://github.com/juspay/hyperswitch/wiki",
+        "hnUrl": "https://news.ycombinator.com/item?id=38086483",
+        "points": 2,
+        "comments": 0,
+        "date": "2023-10-31T15:36:41Z"
+      },
+      {
+        "id": "36036294",
+        "title": "A Neat OSS Contribution",
+        "url": "https://github.com/juspay/hyperswitch/pull/1101/",
+        "hnUrl": "https://news.ycombinator.com/item?id=36036294",
+        "points": 2,
+        "comments": 0,
+        "date": "2023-05-22T20:29:20Z"
+      },
+      {
+        "id": "41915087",
+        "title": "Why I wont pay on your website?",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Why-I-won%27t-pay-on-your-website",
+        "hnUrl": "https://news.ycombinator.com/item?id=41915087",
+        "points": 1,
+        "comments": 0,
+        "date": "2024-10-22T15:12:04Z"
+      },
+      {
+        "id": "41798714",
+        "title": "Network Tokens or Clear Pan?",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Network-Token-versus-Clear-PAN",
+        "hnUrl": "https://news.ycombinator.com/item?id=41798714",
+        "points": 1,
+        "comments": 0,
+        "date": "2024-10-10T13:40:53Z"
+      },
+      {
+        "id": "41045991",
+        "title": "Fednow vs. UPI vs. Pix – the fastest payment experience for users",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Fednow-vs-Pix-vs-UPI-%E2%80%90-The-fastest-payment-experience-for-users",
+        "hnUrl": "https://news.ycombinator.com/item?id=41045991",
+        "points": 1,
+        "comments": 0,
+        "date": "2024-07-23T13:47:32Z"
+      },
+      {
+        "id": "36237247",
+        "title": "No-code payments is a lie",
+        "url": "https://github.com/juspay/hyperswitch/wiki/No-code-payments-automation-is-a-lie",
+        "hnUrl": "https://news.ycombinator.com/item?id=36237247",
+        "points": 1,
+        "comments": 0,
+        "date": "2023-06-08T04:34:38Z"
+      },
+      {
+        "id": "36115005",
+        "title": "Card Network Tokenization: A Savior or Hidden Menace",
+        "url": "https://github.com/juspay/hyperswitch/wiki/Network-Tokenization:-Savior-or-Hidden-Menace%3F",
+        "hnUrl": "https://news.ycombinator.com/item?id=36115005",
+        "points": 1,
+        "comments": 0,
+        "date": "2023-05-29T15:43:04Z"
+      }
+    ],
+    "mentionCount": 38
+  },
+  "npm": {
+    "package": "@juspay-tech/hyper-js",
+    "lastWeek": 12791,
+    "lastMonth": 131937,
+    "weekly": [
+      {
+        "weekStart": "2025-12-24",
+        "downloads": 389
+      },
+      {
+        "weekStart": "2025-12-31",
+        "downloads": 377
+      },
+      {
+        "weekStart": "2026-01-07",
+        "downloads": 732
+      },
+      {
+        "weekStart": "2026-01-14",
+        "downloads": 935
+      },
+      {
+        "weekStart": "2026-01-21",
+        "downloads": 841
+      },
+      {
+        "weekStart": "2026-01-28",
+        "downloads": 758
+      },
+      {
+        "weekStart": "2026-02-04",
+        "downloads": 792
+      },
+      {
+        "weekStart": "2026-02-11",
+        "downloads": 667
+      },
+      {
+        "weekStart": "2026-02-18",
+        "downloads": 1205
+      },
+      {
+        "weekStart": "2026-02-25",
+        "downloads": 1776
+      },
+      {
+        "weekStart": "2026-03-04",
+        "downloads": 1999
+      },
+      {
+        "weekStart": "2026-03-11",
+        "downloads": 2800
+      },
+      {
+        "weekStart": "2026-03-18",
+        "downloads": 2591
+      },
+      {
+        "weekStart": "2026-03-25",
+        "downloads": 2831
+      },
+      {
+        "weekStart": "2026-04-01",
+        "downloads": 3075
+      },
+      {
+        "weekStart": "2026-04-08",
+        "downloads": 3479
+      },
+      {
+        "weekStart": "2026-04-15",
+        "downloads": 3058
+      },
+      {
+        "weekStart": "2026-04-22",
+        "downloads": 3913
+      },
+      {
+        "weekStart": "2026-04-29",
+        "downloads": 5301
+      },
+      {
+        "weekStart": "2026-05-06",
+        "downloads": 4582
+      },
+      {
+        "weekStart": "2026-05-13",
+        "downloads": 3621
+      },
+      {
+        "weekStart": "2026-05-20",
+        "downloads": 2974
+      },
+      {
+        "weekStart": "2026-05-27",
+        "downloads": 2525
+      },
+      {
+        "weekStart": "2026-06-03",
+        "downloads": 2930
+      },
+      {
+        "weekStart": "2026-06-10",
+        "downloads": 3188
+      },
+      {
+        "weekStart": "2026-06-17",
+        "downloads": 3934
+      },
+      {
+        "weekStart": "2026-06-24",
+        "downloads": 3747
+      },
+      {
+        "weekStart": "2026-07-01",
+        "downloads": 3755
+      },
+      {
+        "weekStart": "2026-07-08",
+        "downloads": 4439
+      },
+      {
+        "weekStart": "2026-07-15",
+        "downloads": 3476
+      },
+      {
+        "weekStart": "2026-07-22",
+        "downloads": 4719
+      },
+      {
+        "weekStart": "2026-07-29",
+        "downloads": 4572
+      },
+      {
+        "weekStart": "2026-08-05",
+        "downloads": 4941
+      },
+      {
+        "weekStart": "2026-08-12",
+        "downloads": 5397
+      },
+      {
+        "weekStart": "2026-08-19",
+        "downloads": 6393
+      },
+      {
+        "weekStart": "2026-08-26",
+        "downloads": 4834
+      },
+      {
+        "weekStart": "2026-09-02",
+        "downloads": 5625
+      },
+      {
+        "weekStart": "2026-09-09",
+        "downloads": 5908
+      },
+      {
+        "weekStart": "2026-09-16",
+        "downloads": 6434
+      },
+      {
+        "weekStart": "2026-09-23",
+        "downloads": 11348
+      },
+      {
+        "weekStart": "2026-09-30",
+        "downloads": 24279
+      },
+      {
+        "weekStart": "2026-10-07",
+        "downloads": 11182
+      },
+      {
+        "weekStart": "2026-10-14",
+        "downloads": 8406
+      },
+      {
+        "weekStart": "2026-10-21",
+        "downloads": 8174
+      },
+      {
+        "weekStart": "2026-10-28",
+        "downloads": 10218
+      },
+      {
+        "weekStart": "2026-11-04",
+        "downloads": 22502
+      },
+      {
+        "weekStart": "2026-11-11",
+        "downloads": 18895
+      },
+      {
+        "weekStart": "2026-11-18",
+        "downloads": 31171
+      },
+      {
+        "weekStart": "2026-11-25",
+        "downloads": 66313
+      },
+      {
+        "weekStart": "2026-12-02",
+        "downloads": 22608
+      },
+      {
+        "weekStart": "2026-12-09",
+        "downloads": 14495
+      },
+      {
+        "weekStart": "2026-12-16",
+        "downloads": 12791
+      }
+    ]
+  },
+  "limits": [
+    "Pull requests: only the newest 300 were read, so PR metrics cover since 2026-12-08 (shorter than the window).",
+    "Issues: only the newest 300 items (issues and PRs) were read, so issue metrics cover the last 90 days.",
+    "Bus factor: only the top 200 contributors by commits were read; the share of 50% is computed over those commits.",
+    "PR first response: sampled 25 of 292 PRs opened in the window, spread evenly. Reviews and comments both count."
+  ],
+  "warnings": [
+    "Stars: Not found: /repos/juspay/hyperswitch/stargazers. Check the owner/repo spelling (private repos need a token with access)."
+  ],
+  "githubRequests": 65,
+  "authenticated": true
+}

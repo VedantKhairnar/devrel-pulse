@@ -84,11 +84,17 @@ export async function analyzeRepo(opts: AnalyzeOptions): Promise<Report> {
   const gh = new GitHubClient({ token: opts.token, fetchFn });
   const sample = opts.sample ?? (opts.token ? 25 : 8);
   const starPages = opts.starPages ?? (opts.token ? 12 : 6);
+  /** Pages of 100 read when walking PRs/issues back to the window start. */
+  const maxListPages = opts.token ? 25 : 3;
+  /** Authors whose earlier commits are looked up to separate first-time from returning contributors. */
+  const maxAuthorLookups = opts.token ? 60 : 6;
   const { owner, repo } = opts;
   const base = `/repos/${owner}/${repo}`;
   const warnings: string[] = [];
   const limits: string[] = [];
   let rateLimited = false;
+  let pullsTruncated = false;
+  let issuesTruncated = false;
 
   /** Run a collection step; on failure record a warning and return null. Stop early once rate limited. */
   async function step<T>(name: string, fn: () => Promise<T>): Promise<T | null> {
@@ -113,31 +119,34 @@ export async function analyzeRepo(opts: AnalyzeOptions): Promise<Report> {
   const { data: r } = await gh.get<{
     full_name: string; description: string | null; html_url: string; stargazers_count: number; forks_count: number;
     open_issues_count: number; created_at: string; pushed_at: string | null; language: string | null;
-    license: { spdx_id: string } | null; archived: boolean;
+    license: { spdx_id: string } | null; archived: boolean; has_issues?: boolean;
   }>(base);
   const info: RepoInfo = {
     owner, repo, fullName: r.full_name, description: r.description, url: r.html_url, stars: r.stargazers_count,
     forks: r.forks_count, openIssues: r.open_issues_count, createdAt: r.created_at, pushedAt: r.pushed_at,
-    language: r.language, license: r.license?.spdx_id ?? null, archived: r.archived,
+    language: r.language, license: r.license?.spdx_id ?? null, archived: r.archived, hasIssues: r.has_issues !== false,
   };
 
   // 2. Pull requests (newest first, stop when older than the window).
   const pulls: PullLite[] | null = await step('Pull requests', async () => {
-    const { items, truncated } = await gh.paginate<RawPull>(`${base}/pulls`, { state: 'all', sort: 'created', direction: 'desc', per_page: 100 }, 3,
+    const { items, truncated } = await gh.paginate<RawPull>(`${base}/pulls`, { state: 'all', sort: 'created', direction: 'desc', per_page: 100 }, maxListPages,
       (page) => new Date((page[page.length - 1] as RawPull).created_at) < windowStart);
     const lite = items.map<PullLite>((p) => ({
       number: p.number, author: p.user?.login ?? 'ghost', authorType: p.user?.type, association: p.author_association,
       createdAt: p.created_at, closedAt: p.closed_at, mergedAt: p.merged_at,
     }));
-    if (truncated) limits.push(`Pull requests: only the newest ${items.length} were read, so PR metrics cover ${windowLabel(lite, windowStart, now)}.`);
+    pullsTruncated = truncated;
+    if (truncated) limits.push(`Pull requests: only the newest ${items.length} were read (page cap ${maxListPages}), so PR metrics cover ${windowLabel(lite, windowStart, now)}.`);
     return lite;
   });
 
   // 3. Issues.
-  const rawIssues = await step('Issues', async () => {
-    const { items, truncated } = await gh.paginate<RawIssue>(`${base}/issues`, { state: 'all', sort: 'created', direction: 'desc', per_page: 100 }, 3,
+  if (!info.hasIssues) limits.push('Issues are disabled on this repository, so issue metrics do not apply.');
+  const rawIssues = !info.hasIssues ? null : await step('Issues', async () => {
+    const { items, truncated } = await gh.paginate<RawIssue>(`${base}/issues`, { state: 'all', sort: 'created', direction: 'desc', per_page: 100 }, maxListPages,
       (page) => new Date((page[page.length - 1] as RawIssue).created_at) < windowStart);
     const onlyIssues = items.filter((i) => !i.pull_request);
+    issuesTruncated = truncated;
     if (truncated) limits.push(`Issues: only the newest ${items.length} items (issues and PRs) were read, so issue metrics cover ${windowLabel(onlyIssues.map((i) => ({ createdAt: i.created_at })), windowStart, now)}.`);
     return onlyIssues;
   });
@@ -161,6 +170,17 @@ export async function analyzeRepo(opts: AnalyzeOptions): Promise<Report> {
   // 6. Star curve from sampled stargazer pages.
   const starCurve = await step('Stars', async () => {
     if (info.stars === 0) return [];
+    try {
+      return await sampleStars();
+    } catch (e) {
+      if (e instanceof GitHubError && e.kind === 'not_found') {
+        throw new Error('Star history unavailable: GitHub returned 404 for this repository\'s stargazers list, so star growth cannot be estimated.');
+      }
+      throw e;
+    }
+  });
+
+  async function sampleStars(): Promise<StarPoint[]> {
     const lastPage = Math.max(1, Math.ceil(info.stars / 100));
     const pages = samplePages(lastPage, starPages);
     const samples: StarSample[] = [];
@@ -172,7 +192,7 @@ export async function analyzeRepo(opts: AnalyzeOptions): Promise<Report> {
     });
     limits.push(`Stars: the curve is built from ${pages.length} of ${lastPage} stargazer pages (first and last star of each page); gains between sample points are interpolated, so short spikes are smoothed out.`);
     return buildStarCurve(samples, info.stars, now, info.createdAt);
-  });
+  }
 
   // 7. First-response samples (comments are fetched per item: this is the expensive part).
   const issueResponse = rawIssues && issues
@@ -226,19 +246,43 @@ export async function analyzeRepo(opts: AnalyzeOptions): Promise<Report> {
   }
 
   // 9. Metrics.
-  const prStart = effectiveStart(pulls, windowStart);
-  const issueStart = effectiveStart(issues, windowStart);
+  const prStart = effectiveStart(pulls, windowStart, pullsTruncated);
+  const issueStart = effectiveStart(issues, windowStart, issuesTruncated);
+
+  // Contributor history: who had commits before the window (separates first-time from returning).
+  const priorCommits = pulls
+    ? await step('Contributor history', async () => {
+        const need = [...new Set(
+          pulls
+            .filter((p) => new Date(p.createdAt) >= prStart && !isBot(p.author, p.authorType) && !['OWNER', 'MEMBER', 'COLLABORATOR', 'FIRST_TIME_CONTRIBUTOR', 'FIRST_TIMER'].includes(p.association))
+            .map((p) => p.author),
+        )];
+        const list = need.slice(0, maxAuthorLookups);
+        if (need.length > list.length) limits.push(`Contributor funnel: checked prior commits for ${list.length} of ${need.length} outside PR authors; the rest are reported as "unchecked".`);
+        const out: Record<string, boolean> = {};
+        await mapLimit(list, 5, async (login) => {
+          const { data } = await gh.get<unknown[]>(`${base}/commits`, { author: login, until: prStart.toISOString(), per_page: 1 });
+          out[login] = data.length > 0;
+        });
+        return out;
+      })
+    : null;
+
   const metrics: Metrics = {
     issueResponse,
     prResponse,
     prMerge: pulls ? computePrMerge(pulls, prStart) : null,
     issueClose: issues ? computeIssueClose(issues, issueStart) : null,
-    funnel: pulls ? computeFunnel(pulls, prStart) : null,
+    funnel: pulls ? computeFunnel(pulls, prStart, priorCommits ?? {}) : null,
     releases: releases ? computeReleaseCadence(releases, now) : null,
     busFactor: contributors ? computeBusFactor(contributors) : null,
     stars: starCurve && starCurve.length > 1 ? computeStarGrowth(starCurve, info.stars, now) : null,
   };
-  const results = evaluate(metrics, opts.thresholds);
+  const results = evaluate(metrics, opts.thresholds, {
+    prDays: Math.max(1, Math.round((now.getTime() - prStart.getTime()) / DAY)),
+    issueDays: Math.max(1, Math.round((now.getTime() - issueStart.getTime()) / DAY)),
+    issuesDisabled: !info.hasIssues,
+  });
   const rank = { problem: 0, watch: 1, good: 2, unknown: 3 } as const;
   const recommendedPlays = results
     .filter((x) => x.status === 'problem' || x.status === 'watch')
@@ -275,9 +319,9 @@ function windowLabel(items: { createdAt: string }[], windowStart: Date, now: Dat
   return `since ${oldest.slice(0, 10)} (shorter than the window)`;
 }
 
-/** If paging stopped before reaching the window start, only trust data back to the oldest item fetched. */
-function effectiveStart(items: { createdAt: string }[] | null, windowStart: Date): Date {
-  if (!items || items.length === 0) return windowStart;
+/** If paging was cut off before reaching the window start, only trust data back to the oldest item fetched. */
+function effectiveStart(items: { createdAt: string }[] | null, windowStart: Date, truncated: boolean): Date {
+  if (!truncated || !items || items.length === 0) return windowStart;
   const oldest = items.reduce((o, i) => (i.createdAt < o ? i.createdAt : o), items[0]!.createdAt);
   return new Date(oldest) > windowStart ? new Date(oldest) : windowStart;
 }

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevRel Pulse: juspay/hyperswitch</title><style>
+:root{--ink:#14181f;--muted:#5b6472;--line:#e3e7ee;--bg:#f6f7f9;--card:#fff;--good:#1a7f4b;--watch:#a86400;--problem:#b3261e;--unknown:#6b7280;--accent:#2457d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:36px 0 12px}h3{font-size:16px;margin:0 0 6px}
+a{color:var(--accent)}.muted{color:var(--muted)}.sub{margin:0 0 16px;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0;color:var(--muted)}.stats b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .val{font-size:24px;font-weight:650;margin:2px 0 4px}.card .det{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff}
+.pill.good{background:var(--good)}.pill.watch{background:var(--watch)}.pill.problem{background:var(--problem)}.pill.unknown{background:var(--unknown)}
+.card .lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:600}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0}.bar span{display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.play{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.play ol{margin:8px 0 8px 20px;padding:0}.play .why{margin:0 0 4px}.play .cav{font-size:13px;color:var(--muted);margin:6px 0 0}
+.note{background:#fff8e6;border:1px solid #f1d58a;border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0}
+ul.tight{margin:6px 0 0 18px;padding:0}footer{margin-top:40px;color:var(--muted);font-size:13px}
+svg text{font:11px -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#5b6472}
+</style></head>
+<body><main>
+<h1><a href="https://github.com/juspay/hyperswitch">juspay/hyperswitch</a></h1>
+<p class="sub">Open source, composable payments platform | PCI compliant | SaaS and Self-host options | Enables connectivity to multiple payment, payout, fraud, vault and tokenization providers | Uplifts authorization with intelligent routing and revenue recovery | Reduce payment processing costs with cost observability | Reduces payment ops with reconciliation</p>
+<div class="stats"><span><b>47,086</b> stars</span><span><b>7,462</b> forks</span><span><b>2,491</b> open issues + PRs</span><span>Rust</span><span>Apache-2.0</span><span>created 2022-10-17</span></div>
+<p class="muted" style="margin-top:12px">Community health report generated 2026-12-23. Window: last 90 days unless noted. Public data only.</p>
+<div class="note"><b>Some data could not be collected:</b><ul class="tight"><li>Stars: Not found: /repos/juspay/hyperswitch/stargazers. Check the owner/repo spelling (private repos need a token with access).</li></ul></div>
+
+<h2>Health at a glance</h2>
+<div class="grid"><div class="card"><div class="lbl"><span>Issue first response (median)</span><span class="pill unknown">No data</span></div>
+<div class="val">n/a</div><div class="det">No items in the sample window to judge.</div></div>
+<div class="card"><div class="lbl"><span>PR first response (median)</span><span class="pill problem">Needs work</span></div>
+<div class="val">35.6 h</div><div class="det">7 of 23 sampled got a human reply (30%); 17% within 48h. <a href="#play-pr_first_response">play</a></div></div>
+<div class="card"><div class="lbl"><span>PR time to merge (median)</span><span class="pill good">Good</span></div>
+<div class="val">25.8 h</div><div class="det">292 PRs opened, 113 merged, 33 closed unmerged, 146 open. Merge rate 77%.</div></div>
+<div class="card"><div class="lbl"><span>Issues closed (90 days)</span><span class="pill unknown">No data</span></div>
+<div class="val">n/a</div><div class="det">No issues opened in the window.</div></div>
+<div class="card"><div class="lbl"><span>New contributors (90 days)</span><span class="pill problem">Needs work</span></div>
+<div class="val">0</div><div class="det">Funnel: 0 first-time, 57 returning outside contributors, 2 core, 59 people total. <a href="#play-new_contributors">play</a></div></div>
+<div class="card"><div class="lbl"><span>Days since last release</span><span class="pill good">Good</span></div>
+<div class="val">1 days</div><div class="det">Last: v1.132.1. 13 releases in 12 months, median gap 29.9 days.</div></div>
+<div class="card"><div class="lbl"><span>Bus factor</span><span class="pill good">Good</span></div>
+<div class="val">20</div><div class="det">20 contributor(s) account for 50% of commits across 197 listed contributors. Top: AkshayaFoiger 4%, pixincreate 4%, Sakilmostak 3%.</div></div>
+<div class="card"><div class="lbl"><span>Star growth (90 days, estimated)</span><span class="pill unknown">No data</span></div>
+<div class="val">n/a</div><div class="det">Data could not be collected (see warnings).</div></div></div>
+
+<h2>Stars over time</h2>
+<div class="panel"><p class="muted" style="margin:0">Not enough star history to draw a chart.</p>
+<p class="muted" style="margin:8px 0 0;font-size:13px">Orange markers are Hacker News submissions of this repo (5+ points). The curve is sampled and interpolated, so treat short spikes as approximate.</p></div>
+
+<h2>Contributor funnel (PR authors, last 90 days)</h2><div class="panel">
+<div class="bar"><span style="width:0%;background:#2457d6"></span><span style="width:96.61016949152543%;background:#1a7f4b"></span><span style="width:3.389830508474576%;background:#8a94a6"></span></div>
+<div class="legend"><span><i class="dot" style="background:#2457d6"></i>0 first-time</span><span><i class="dot" style="background:#1a7f4b"></i>57 returning outside contributors</span><span><i class="dot" style="background:#8a94a6"></i>2 core (owners, members, collaborators)</span></div>
+<p class="muted" style="margin:8px 0 0;font-size:13px">Based on GitHub's contributor labels on pull requests; bots are excluded. 100% of outside contributors had contributed before.</p></div>
+<h2>Hacker News</h2><div class="panel"><table><tr><th>Date</th><th>Submission</th><th>Points</th><th>Comments</th></tr><tr><td>2023-04-26</td><td><a href="https://news.ycombinator.com/item?id=35714145">Payments 101 for a Developer</a></td><td>284</td><td>72</td></tr><tr><td>2023-06-21</td><td><a href="https://news.ycombinator.com/item?id=36415124">I won&#39;t pay on your website</a></td><td>131</td><td>151</td></tr><tr><td>2023-05-05</td><td><a href="https://news.ycombinator.com/item?id=35830684">Ask not what the compiler can do for you</a></td><td>100</td><td>79</td></tr><tr><td>2023-01-15</td><td><a href="https://news.ycombinator.com/item?id=34385921">Hyperswitch – Connect to multiple payment processor with a single API</a></td><td>36</td><td>2</td></tr><tr><td>2023-06-29</td><td><a href="https://news.ycombinator.com/item?id=36518639">Faster Payments with In-Memory Cache</a></td><td>25</td><td>2</td></tr><tr><td>2023-06-08</td><td><a href="https://news.ycombinator.com/item?id=36242401">The Inverse Conway Maneuver</a></td><td>18</td><td>7</td></tr><tr><td>2024-02-15</td><td><a href="https://news.ycombinator.com/item?id=39383716">Unnecessary Git Quiz</a></td><td>9</td><td>2</td></tr><tr><td>2023-10-20</td><td><a href="https://news.ycombinator.com/item?id=37954779">A better storage format for postman collections</a></td><td>6</td><td>0</td></tr></table>
+<p class="muted" style="margin:8px 0 0;font-size:13px">25 submission(s) linking to the repo; about 38 story or comment mention(s) of "juspay/hyperswitch" in text.</p></div>
+<h2>npm downloads: @juspay-tech/hyper-js</h2><div class="panel">
+<div class="stats" style="margin:0 0 8px"><span><b>12,791</b> last week</span><span><b>131,937</b> last month</span></div>
+<svg viewBox="0 0 760 80" width="100%" role="img" aria-label="weekly downloads"><polyline points="4.0,73.6 18.7,73.6 33.5,73.3 48.2,73.1 63.0,73.2 77.7,73.2 92.5,73.2 107.2,73.3 122.0,72.8 136.7,72.2 151.5,72.0 166.2,71.2 180.9,71.4 195.7,71.2 210.4,70.9 225.2,70.5 239.9,71.0 254.7,70.1 269.4,68.7 284.2,69.4 298.9,70.4 313.6,71.0 328.4,71.5 343.1,71.1 357.9,70.8 372.6,70.1 387.4,70.3 402.1,70.3 416.9,69.6 431.6,70.5 446.4,69.3 461.1,69.4 475.8,69.1 490.6,68.6 505.3,67.6 520.1,69.2 534.8,68.4 549.6,68.1 564.3,67.6 579.1,62.7 593.8,49.8 608.5,62.9 623.3,65.6 638.0,65.9 652.8,63.8 667.5,51.6 682.3,55.2 697.0,43.0 711.8,8.0 726.5,51.5 741.3,59.6 756.0,61.3" fill="none" stroke="#2457d6" stroke-width="2"/></svg>
+<p class="muted" style="margin:8px 0 0;font-size:13px">Weekly downloads over the last year. npm counts include CI and mirrors, so read it as a trend, not a user count.</p></div>
+
+<h2>What to do next</h2>
+<div class="play" id="play-pr_first_response"><h3>Make the first PR review fast and kind <span class="muted" style="font-weight:400">(days)</span></h3>
+<p class="why">A contributor who waits a week for any reaction rarely sends a second PR.</p><ol><li>Auto-assign reviewers with CODEOWNERS or a round-robin so every PR has a named person.</li><li>Reply within the SLA even if it is only &quot;thanks, we will review on Thursday&quot;.</li><li>Use a PR template with a checklist (tests, docs, linked issue) so reviewers skip the boilerplate.</li><li>Label first-time contributor PRs and review those first; they are your cheapest growth lever.</li><li>Run CI on first PRs automatically (or approve workflow runs the same day).</li></ol><p class="cav">Caveat: Counts reviews and comments by anyone other than the author, bots excluded.</p></div>
+<div class="play" id="play-new_contributors"><h3>Build a first-contribution on-ramp <span class="muted" style="font-weight:400">(weeks)</span></h3>
+<p class="why">Stars are attention; contributors are a community. The on-ramp is where one turns into the other.</p><ol><li>Keep 10 well-described &quot;good first issue&quot; items open at all times, each with files to touch and how to test.</li><li>Make setup a single command (devcontainer or script) and test it from a clean machine every release.</li><li>Thank first-time contributors by name in release notes and social posts.</li><li>Run a small contribution sprint or &quot;first PR&quot; office hour once a month.</li><li>Track how many first-time contributors send a second PR; that is the number to grow.</li></ol><p class="cav">Caveat: Based on GitHub&#39;s own first-time labels on PRs opened in the window; contributors who only file issues are not counted.</p></div>
+<details><summary class="muted">Plays for metrics already in good shape</summary><div style="margin-top:12px"><div class="play" id="play-issue_first_response"><h3>Set a first-response SLA for issues <span class="muted" style="font-weight:400">(days)</span></h3>
+<p class="why">The first reply decides whether a newcomer files a second issue or leaves. Speed matters more than a complete answer.</p><ol><li>Pick a target you can really hit (for example &quot;a human replies within 2 working days&quot;) and write it in CONTRIBUTING.md.</li><li>Rotate a weekly triage owner so one maintainer is not the bottleneck; put it in the team calendar.</li><li>Add issue forms (bug/feature/question) so reports arrive with version, steps, and logs and need fewer back-and-forths.</li><li>Send questions to GitHub Discussions or Discord with a canned reply so issues stay for real defects.</li><li>Re-run this report in a month and compare the median.</li></ol><p class="cav">Caveat: Measured on a sample of recent issues; a handful of very old threads reopened by a reply do not count.</p></div>
+<div class="play" id="play-pr_merge_time"><h3>Shorten the path from PR to merge <span class="muted" style="font-weight:400">(weeks)</span></h3>
+<p class="why">Long review cycles drain contributor motivation and let PRs rot into merge conflicts.</p><ol><li>Look at the five oldest open PRs: decide merge, request changes, or close with thanks. Do not leave them in limbo.</li><li>Write down what &quot;ready to merge&quot; means (tests, docs, one approval) so reviewers stop improvising.</li><li>Keep PRs small: ask for splits above a size you choose, and say so in the template.</li><li>Let maintainers push small fixes to contributor branches instead of another review round.</li><li>Add a stale-PR bot that nudges instead of closing silently.</li></ol><p class="cav">Caveat: Median merge time only covers PRs that were merged; very slow or abandoned PRs show up in the merge rate instead.</p></div>
+<div class="play" id="play-issue_close_rate"><h3>Triage the backlog and close the loop <span class="muted" style="font-weight:400">(days)</span></h3>
+<p class="why">A visible pile of unanswered issues tells newcomers the project is not looked after.</p><ol><li>Hold a one-hour triage session: label, close duplicates, ask for repro, and tag a few &quot;good first issue&quot; items.</li><li>Close issues that need info with a clear message and a way to reopen.</li><li>Publish a short public roadmap so &quot;not planned&quot; is an answer, not silence.</li><li>Convert recurring questions into docs pages, then link them in replies.</li></ol><p class="cav">Caveat: Recently opened issues are naturally still open; this uses a 90-day window, so very young repos may look worse than they are.</p></div>
+<div class="play" id="play-release_cadence"><h3>Ship on a predictable rhythm <span class="muted" style="font-weight:400">(weeks)</span></h3>
+<p class="why">Regular releases are the easiest &quot;this project is alive&quot; signal and give you something to announce.</p><ol><li>Pick a cadence (monthly or six-weekly) and publish it; small and boring beats big and rare.</li><li>Automate release notes from merged PR titles and curate the top three highlights by hand.</li><li>Turn every release into content: a short changelog post, a clip, and a thread.</li><li>If the repo is intentionally stable, say so in the README so quiet is not mistaken for dead.</li></ol><p class="cav">Caveat: Only counts GitHub Releases. Projects that publish tags without Releases will look inactive.</p></div>
+<div class="play" id="play-bus_factor"><h3>Spread knowledge beyond one or two maintainers <span class="muted" style="font-weight:400">(weeks)</span></h3>
+<p class="why">If most commits come from very few people, one job change can stall the project, and companies evaluating it notice.</p><ol><li>Pair each core maintainer with a second reviewer for the areas only they know.</li><li>Write architecture notes and a &quot;how releases are made&quot; runbook.</li><li>Invite the best repeat contributors to become reviewers, then maintainers, and give them a clear path.</li><li>Rotate release duty so the process lives in documents, not in one person&#39;s head.</li></ol><p class="cav">Caveat: Based on all-time commit counts of the top contributors listed by GitHub (capped), not on current activity, and not on who reviews or does non-code work.</p></div>
+<div class="play" id="play-star_growth"><h3>Create a launch moment, then convert the attention <span class="muted" style="font-weight:400">(weeks)</span></h3>
+<p class="why">Star growth is a reach signal. Spikes come from moments (launches, talks, articles); the work is making sure visitors succeed in the first hour.</p><ol><li>Get the repo ready before any launch: one-line pitch, a runnable quickstart, a demo GIF, and a clear first issue list.</li><li>Plan one story-led launch per quarter (Hacker News &quot;Show HN&quot;, Product Hunt, a technical post) and be in the comments for the first day.</li><li>Write the post-launch week in advance: tutorial, video, and a thank-you to new contributors.</li><li>Track stars next to adoption (package downloads, issues from new users), not on their own.</li></ol><p class="cav">Caveat: Growth is estimated from sampled stargazer pages, so short spikes can be smoothed out; stars can also be bought or botted, so use them only alongside other signals.</p></div></div></details>
+
+<h2>How this was measured</h2>
+<div class="panel"><ul class="tight">
+<li>Data comes from the public GitHub REST API (authenticated, higher rate limit), Hacker News (Algolia) and npm. 65 GitHub requests were made.</li>
+<li>Pull requests: only the newest 300 were read, so PR metrics cover since 2026-12-08 (shorter than the window).</li><li>Issues: only the newest 300 items (issues and PRs) were read, so issue metrics cover the last 90 days.</li><li>Bus factor: only the top 200 contributors by commits were read; the share of 50% is computed over those commits.</li><li>PR first response: sampled 25 of 292 PRs opened in the window, spread evenly. Reviews and comments both count.</li>
+<li>Statuses use rule-of-thumb thresholds (see <code>src/playbook/thresholds.ts</code>), not universal standards. Use them to start a conversation, not to grade a team.</li>
+</ul></div>
+<footer>Generated by <b>DevRel Pulse</b> v0 (open source, MIT).</footer>
+</main></body></html>

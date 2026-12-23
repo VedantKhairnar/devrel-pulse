@@ -103,6 +103,16 @@ test('funnel: highest tier wins, bots excluded, returning share', () => {
   assert.equal(f.returningSharePct, 67);
 });
 
+test('funnel: prior-commit lookup fixes merged first PRs that lost their first-time label', () => {
+  const f = computeFunnel(prs, start, { bob: true, dave: false, carol: true });
+  // carol keeps her GitHub label (first), bob has history (returning), dave has none (first), alice core
+  assert.deepEqual({ first: f.firstTime, ret: f.returning, core: f.core, unchecked: f.unchecked }, { first: 2, ret: 1, core: 1, unchecked: 0 });
+  assert.equal(f.returningSharePct, 33);
+  // authors that were not looked up are reported as unchecked, not guessed
+  const g = computeFunnel(prs, start, {});
+  assert.deepEqual({ first: g.firstTime, ret: g.returning, unchecked: g.unchecked }, { first: 1, ret: 0, unchecked: 2 });
+});
+
 test('funnel: no outsiders gives null share', () => {
   const f = computeFunnel([pr(1, 'a', 'OWNER', '2026-02-01T00:00:00Z', null, null)], start);
   assert.equal(f.returningSharePct, null);

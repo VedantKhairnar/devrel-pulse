@@ -24,6 +24,7 @@ export interface RepoInfo {
   language: string | null;
   license: string | null;
   archived: boolean;
+  hasIssues: boolean;
 }
 
 /** A pull request, reduced to the fields metrics need. */

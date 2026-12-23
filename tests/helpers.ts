@@ -62,6 +62,10 @@ const starDate = (i: number) => new Date(STAR_START + i * 0.6 * 86_400_000).toIS
 export interface MockOptions {
   /** After this many GitHub calls, every GitHub call returns a rate-limit 403. */
   rateLimitAfter?: number;
+  /** Make the stargazers endpoint answer 404 (seen on real large repos). */
+  noStargazers?: boolean;
+  /** Report has_issues=false and 410 on the issues endpoint. */
+  issuesDisabled?: boolean;
   /** Record of requested URLs. */
   log?: string[];
 }
@@ -82,14 +86,19 @@ export function makeMockFetch(opts: MockOptions = {}): typeof fetch {
         return json({
           full_name: 'acme/widget', description: 'A <widget> toolkit & more', html_url: 'https://github.com/acme/widget', stargazers_count: STARS,
           forks_count: 40, open_issues_count: 12, created_at: '2025-06-01T00:00:00Z', pushed_at: '2026-02-27T00:00:00Z', language: 'TypeScript',
-          license: { spdx_id: 'MIT' }, archived: false,
+          license: { spdx_id: 'MIT' }, archived: false, has_issues: !opts.issuesDisabled,
         });
       }
       if (p === '/repos/acme/missing') return json({ message: 'Not Found' }, 404);
       if (p === '/repos/acme/widget/pulls') return json(pulls);
-      if (p === '/repos/acme/widget/issues') return json(issues);
+      if (p === '/repos/acme/widget/issues') return opts.issuesDisabled ? json({ message: 'Issues are disabled for this repo' }, 410) : json(issues);
+      if (p === '/repos/acme/widget/commits') {
+        // bob has history before the window; everybody else does not
+        return json(url.searchParams.get('author') === 'bob' ? [{ sha: 'abc' }] : []);
+      }
       if (p === '/repos/acme/widget/contributors') return json(contributors);
       if (p === '/repos/acme/widget/releases') return json(releases);
+      if (p === '/repos/acme/widget/stargazers' && opts.noStargazers) return json({ message: 'Not Found' }, 404);
       if (p === '/repos/acme/widget/stargazers') {
         const page = Number(url.searchParams.get('page') ?? 1);
         const per = Number(url.searchParams.get('per_page') ?? 100);

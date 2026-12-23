@@ -28,8 +28,14 @@ test('analyzeRepo end to end on the mock repo', async () => {
   assert.equal(by.pr_merge_time?.status, 'good');
   assert.equal(by.pr_first_response?.value, 10);
   assert.equal(by.pr_first_response?.status, 'watch'); // 60% responded
-  assert.equal(by.new_contributors?.value, 1);
+  // carol (GitHub first-time label) and dave (no commits before the window) are new; bob had prior commits
+  assert.equal(by.new_contributors?.value, 2);
   assert.equal(by.new_contributors?.status, 'watch');
+  assert.deepEqual(
+    { first: r.metrics.funnel?.firstTime, returning: r.metrics.funnel?.returning, core: r.metrics.funnel?.core, unchecked: r.metrics.funnel?.unchecked },
+    { first: 2, returning: 1, core: 1, unchecked: 0 },
+  );
+  assert.ok(log.some((l) => l.startsWith('/repos/acme/widget/commits?author=bob')));
   assert.equal(by.release_cadence?.value, 19);
   assert.equal(by.release_cadence?.status, 'good');
   assert.equal(by.bus_factor?.value, 1);
@@ -117,4 +123,27 @@ test('evaluate: missing data is "unknown", never invented', () => {
 test('fetchHn requires an exact repo match', async () => {
   const hn = await fetchHn('acme', 'widget', makeMockFetch());
   assert.deepEqual(hn.submissions.map((h) => h.id).sort(), ['111', '333']);
+});
+
+test('analyzeRepo: stargazers 404 gives a clear warning and no invented star numbers', async () => {
+  const r = await analyzeRepo({ ...base, fetchFn: makeMockFetch({ noStargazers: true }), hn: false });
+  const stars = r.results.find((m) => m.key === 'star_growth');
+  assert.equal(stars?.status, 'unknown');
+  assert.equal(stars?.value, null);
+  assert.ok(r.warnings.some((w) => /Star history unavailable/.test(w)));
+  assert.equal(r.timeline.stars.length, 0);
+  // everything else still works
+  assert.equal(r.results.find((m) => m.key === 'bus_factor')?.status, 'problem');
+});
+
+test('analyzeRepo: repos with issues disabled say so instead of showing 0', async () => {
+  const r = await analyzeRepo({ ...base, fetchFn: makeMockFetch({ issuesDisabled: true }), hn: false });
+  assert.equal(r.repo.hasIssues, false);
+  const close = r.results.find((m) => m.key === 'issue_close_rate');
+  const resp = r.results.find((m) => m.key === 'issue_first_response');
+  assert.equal(close?.status, 'unknown');
+  assert.match(close?.detail ?? '', /disabled/);
+  assert.match(resp?.detail ?? '', /disabled/);
+  assert.ok(r.limits.some((l) => /disabled/.test(l)));
+  assert.deepEqual(r.warnings, []);
 });
