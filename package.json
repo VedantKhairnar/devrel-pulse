@@ -1,0 +1,28 @@
+{
+  "name": "devrel-pulse",
+  "version": "0.1.0",
+  "description": "Open-source community and adoption health for any public GitHub repo. No signup.",
+  "type": "module",
+  "bin": { "pulse": "dist/cli.js" },
+  "main": "dist/index.js",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": ["devrel", "developer-relations", "github", "community-health", "chaoss", "mcp"],
+  "author": "Vedant Khairnar",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
