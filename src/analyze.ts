@@ -87,7 +87,7 @@ export async function analyzeRepo(opts: AnalyzeOptions): Promise<Report> {
   /** Pages of 100 read when walking PRs/issues back to the window start. */
   const maxListPages = opts.token ? 25 : 3;
   /** Authors whose earlier commits are looked up to separate first-time from returning contributors. */
-  const maxAuthorLookups = opts.token ? 60 : 6;
+  const maxAuthorLookups = opts.token ? 120 : 6;
   const { owner, repo } = opts;
   const base = `/repos/${owner}/${repo}`;
   const warnings: string[] = [];

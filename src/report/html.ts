@@ -51,7 +51,7 @@ ${r.warnings.length ? `<div class="note"><b>Some data could not be collected:</b
 
 <h2>Stars over time</h2>
 <div class="panel">${starChart(r.timeline.stars, r.timeline.hn)}
-<p class="muted" style="margin:8px 0 0;font-size:13px">${r.timeline.hn.length ? 'Orange markers are Hacker News submissions of this repo (5+ points). ' : ''}The curve is sampled and interpolated, so treat short spikes as approximate.</p></div>
+${r.timeline.stars.length > 1 ? `<p class="muted" style="margin:8px 0 0;font-size:13px">${r.timeline.hn.length ? 'Orange markers are Hacker News submissions of this repo (5+ points). ' : ''}The curve is sampled and interpolated, so treat short spikes as approximate.</p>` : '<p class="muted" style="margin:8px 0 0;font-size:13px">Hacker News dates cannot be placed on a timeline without star history; see the Hacker News section below.</p>'}</div>
 
 ${funnelSection(r)}
 ${hnSection(r)}

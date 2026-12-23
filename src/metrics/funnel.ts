@@ -32,7 +32,7 @@ const FIRST = new Set(['FIRST_TIME_CONTRIBUTOR', 'FIRST_TIMER']);
  */
 export function computeFunnel(prs: PullLite[], windowStart: Date, priorCommits?: Record<string, boolean>): FunnelMetric {
   const tier = new Map<string, 'core' | 'returning' | 'first' | 'unchecked'>();
-  const rank = { unchecked: 0, first: 1, returning: 2, core: 3 } as const;
+  const rank = { first: 0, unchecked: 1, returning: 2, core: 3 } as const;
   for (const p of prs) {
     if (new Date(p.createdAt) < windowStart || isBot(p.author, p.authorType)) continue;
     let t: 'core' | 'returning' | 'first' | 'unchecked';

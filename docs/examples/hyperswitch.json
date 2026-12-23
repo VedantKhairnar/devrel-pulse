@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "tool": "devrel-pulse",
-  "generatedAt": "2026-12-23T23:47:25.497Z",
+  "generatedAt": "2026-12-23T23:51:18.966Z",
   "windowDays": 90,
   "repo": {
     "owner": "juspay",
@@ -16,46 +16,35 @@
     "pushedAt": "2026-12-23T19:04:10Z",
     "language": "Rust",
     "license": "Apache-2.0",
-    "archived": false
+    "archived": false,
+    "hasIssues": false
   },
   "metrics": {
-    "issueResponse": {
-      "sampleSize": 0,
-      "responded": 0,
-      "unanswered": 0,
-      "respondedPct": null,
-      "medianHours": null,
-      "within48hPct": null
-    },
+    "issueResponse": null,
     "prResponse": {
-      "sampleSize": 23,
-      "responded": 7,
-      "unanswered": 16,
-      "respondedPct": 30,
-      "medianHours": 35.6,
-      "within48hPct": 17
+      "sampleSize": 24,
+      "responded": 18,
+      "unanswered": 6,
+      "respondedPct": 75,
+      "medianHours": 0.6,
+      "within48hPct": 54
     },
     "prMerge": {
-      "opened": 292,
-      "merged": 113,
-      "closedUnmerged": 33,
-      "stillOpen": 146,
+      "opened": 1205,
+      "merged": 747,
+      "closedUnmerged": 124,
+      "stillOpen": 334,
       "medianHoursToMerge": 25.8,
-      "mergeRatePct": 77
+      "mergeRatePct": 86
     },
-    "issueClose": {
-      "opened": 0,
-      "closed": 0,
-      "stillOpen": 0,
-      "closeRatePct": null,
-      "medianHoursToClose": null
-    },
+    "issueClose": null,
     "funnel": {
-      "firstTime": 0,
-      "returning": 57,
-      "core": 2,
-      "total": 59,
-      "returningSharePct": 100
+      "firstTime": 54,
+      "returning": 54,
+      "core": 4,
+      "total": 112,
+      "unchecked": 0,
+      "returningSharePct": 50
     },
     "releases": {
       "total": 164,
@@ -107,17 +96,17 @@
       "unit": "hours",
       "display": "n/a",
       "status": "unknown",
-      "detail": "No items in the sample window to judge.",
+      "detail": "Issues are disabled on this repository.",
       "playId": "issue_first_response"
     },
     {
       "key": "pr_first_response",
       "label": "PR first response (median)",
-      "value": 35.6,
+      "value": 0.6,
       "unit": "hours",
-      "display": "35.6 h",
-      "status": "problem",
-      "detail": "7 of 23 sampled got a human reply (30%); 17% within 48h.",
+      "display": "36 min",
+      "status": "watch",
+      "detail": "18 of 24 sampled got a human reply (75%); 54% within 48h.",
       "playId": "pr_first_response"
     },
     {
@@ -127,27 +116,27 @@
       "unit": "hours",
       "display": "25.8 h",
       "status": "good",
-      "detail": "292 PRs opened, 113 merged, 33 closed unmerged, 146 open. Merge rate 77%.",
+      "detail": "1205 PRs opened, 747 merged, 124 closed unmerged, 334 open. Merge rate 86%.",
       "playId": "pr_merge_time"
     },
     {
       "key": "issue_close_rate",
-      "label": "Issues closed (90 days)",
+      "label": "Issues closed (last 90 days)",
       "value": null,
       "unit": "%",
       "display": "n/a",
       "status": "unknown",
-      "detail": "No issues opened in the window.",
+      "detail": "Issues are disabled on this repository.",
       "playId": "issue_close_rate"
     },
     {
       "key": "new_contributors",
-      "label": "New contributors (90 days)",
-      "value": 0,
+      "label": "New contributors (last 90 days)",
+      "value": 54,
       "unit": "people / 90d",
-      "display": "0",
-      "status": "problem",
-      "detail": "Funnel: 0 first-time, 57 returning outside contributors, 2 core, 59 people total.",
+      "display": "54",
+      "status": "good",
+      "detail": "Funnel: 54 first-time, 54 returning outside contributors, 4 labeled core, 112 people total.",
       "playId": "new_contributors"
     },
     {
@@ -195,20 +184,6 @@
       ],
       "effort": "days",
       "caveat": "Counts reviews and comments by anyone other than the author, bots excluded."
-    },
-    {
-      "id": "new_contributors",
-      "title": "Build a first-contribution on-ramp",
-      "why": "Stars are attention; contributors are a community. The on-ramp is where one turns into the other.",
-      "steps": [
-        "Keep 10 well-described \"good first issue\" items open at all times, each with files to touch and how to test.",
-        "Make setup a single command (devcontainer or script) and test it from a clean machine every release.",
-        "Thank first-time contributors by name in release notes and social posts.",
-        "Run a small contribution sprint or \"first PR\" office hour once a month.",
-        "Track how many first-time contributors send a second PR; that is the number to grow."
-      ],
-      "effort": "weeks",
-      "caveat": "Based on GitHub's own first-time labels on PRs opened in the window; contributors who only file issues are not counted."
     }
   ],
   "timeline": {
@@ -752,14 +727,13 @@
     ]
   },
   "limits": [
-    "Pull requests: only the newest 300 were read, so PR metrics cover since 2026-12-08 (shorter than the window).",
-    "Issues: only the newest 300 items (issues and PRs) were read, so issue metrics cover the last 90 days.",
+    "Issues are disabled on this repository, so issue metrics do not apply.",
     "Bus factor: only the top 200 contributors by commits were read; the share of 50% is computed over those commits.",
-    "PR first response: sampled 25 of 292 PRs opened in the window, spread evenly. Reviews and comments both count."
+    "PR first response: sampled 25 of 1205 PRs opened in the window, spread evenly. Reviews and comments both count."
   ],
   "warnings": [
-    "Stars: Not found: /repos/juspay/hyperswitch/stargazers. Check the owner/repo spelling (private repos need a token with access)."
+    "Stars: Star history unavailable: GitHub returned 404 for this repository's stargazers list, so star growth cannot be estimated."
   ],
-  "githubRequests": 65,
+  "githubRequests": 180,
   "authenticated": true
 }
